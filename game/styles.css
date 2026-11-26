@@ -1,0 +1,48 @@
+/* styles.css — HUD + menus for Kestrel Ridge Run. High contrast, system fonts only. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0a141c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#game { position: fixed; inset: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { position: absolute; inset: 0; pointer-events: none; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.85); }
+#hud.dim { opacity: 0.35; }
+#hud-left { position: absolute; top: 16px; left: 16px; }
+#objective { font-size: 30px; font-weight: 800; color: #ffe14d; letter-spacing: 0.5px; }
+#rings-left { font-size: 22px; font-weight: 700; margin-top: 4px; }
+#score { font-size: 34px; font-weight: 900; margin-top: 6px; color: #7dffb0; }
+#timer { font-size: 22px; font-weight: 700; }
+#hud-right { position: absolute; top: 16px; right: 16px; width: 300px; text-align: right; }
+.gauge { position: relative; height: 30px; background: rgba(0,0,0,0.55); border: 2px solid #fff; border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+.gauge div { height: 100%; background: #2aff7a; }
+#dmg-fill { background: #ffb020; }
+#dmg-fill.high { background: #ff3b30; }
+#fuel-fill.low { background: #ff3b30; }
+.gauge span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+#hud-buttons { pointer-events: auto; margin-top: 6px; }
+#hud-buttons button, .screen button { font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: rgba(10,30,45,0.8); border: 2px solid #fff; border-radius: 8px; padding: 8px 14px; margin: 3px; cursor: pointer; }
+#hud-buttons button:hover, .screen button:hover { background: #0f7d7a; }
+#hud-target { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; }
+#target-arrow { font-size: 44px; line-height: 1; color: #2affd5; transition: transform 0.1s linear; }
+#target-name { font-size: 22px; font-weight: 800; color: #2affd5; }
+#target-dist { font-size: 28px; font-weight: 900; }
+#hud-bottom { position: absolute; bottom: 20px; right: 20px; text-align: center; }
+#attitude { border: 3px solid #fff; border-radius: 50%; background: #123; }
+#compass { display: block; margin: 6px auto 0; border: 2px solid rgba(255,255,255,0.8); border-radius: 6px; }
+#hud-data { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 10px; }
+.data-cell { background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.7); border-radius: 8px; padding: 6px 12px; text-align: center; min-width: 86px; }
+.data-cell label { display: block; font-size: 14px; font-weight: 700; color: #ffe14d; letter-spacing: 1px; }
+.data-cell b { font-size: 30px; font-weight: 900; }
+#gear.warn { color: #ff3b30; }
+#crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 30px; font-weight: 900; color: rgba(255,255,255,0.9); }
+#big-message { position: absolute; top: 34%; left: 50%; transform: translate(-50%,-50%) scale(0.9); font-size: 56px; font-weight: 900; color: #ffe14d; opacity: 0; transition: opacity 0.2s, transform 0.2s; text-align: center; white-space: nowrap; }
+#big-message.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(5,15,25,0.55); color: #fff; z-index: 5; }
+.screen.hidden { display: none; }
+.screen h1 { font-size: 64px; font-weight: 900; letter-spacing: 2px; color: #ffe14d; text-shadow: 0 3px 10px rgba(0,0,0,0.9); }
+.screen .sub { font-size: 24px; margin: 12px 0 20px; font-weight: 600; }
+.screen .controls { font-size: 21px; line-height: 1.9; background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.6); border-radius: 12px; padding: 14px 28px; margin-bottom: 22px; }
+.screen .controls b { color: #2affd5; }
+.screen button { font-size: 26px; padding: 14px 34px; }
+.screen .hint { font-size: 18px; margin-top: 18px; max-width: 640px; color: #dfeef5; }
+#over-lines { font-size: 26px; line-height: 1.8; background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.6); border-radius: 12px; padding: 16px 30px; margin-bottom: 20px; min-width: 480px; }
+.over-line { display: flex; justify-content: space-between; gap: 40px; }
+.over-line b { color: #7dffb0; }

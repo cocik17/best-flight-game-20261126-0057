@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Ridge Run</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="game">
+  <canvas id="scene"></canvas>
+  <div id="hud">
+    <div id="hud-left">
+      <div id="objective">Fly the rings 1/5</div>
+      <div id="rings-left">Rings left: 5</div>
+      <div id="score">SCORE 0</div>
+      <div id="timer">TIME 0:00</div>
+    </div>
+    <div id="hud-right">
+      <div class="gauge"><div id="fuel-fill"></div><span id="fuel-text">FUEL 100%</span></div>
+      <div class="gauge"><div id="dmg-fill"></div><span id="dmg-text">DAMAGE 0%</span></div>
+      <div id="hud-buttons">
+        <button id="btn-pause" type="button">II Pause</button>
+        <button id="btn-restart" type="button">Restart</button>
+        <button id="btn-camera" type="button">Camera</button>
+        <button id="btn-mute" type="button">Sound</button>
+      </div>
+    </div>
+    <div id="hud-target">
+      <div id="target-arrow">▲</div>
+      <div id="target-name">RING 1</div>
+      <div id="target-dist">0 m</div>
+    </div>
+    <div id="hud-bottom">
+      <canvas id="attitude" width="150" height="150"></canvas>
+      <canvas id="compass" width="360" height="40"></canvas>
+    </div>
+    <div id="hud-data">
+      <div class="data-cell"><label>ALT ft</label><b id="alt">0</b></div>
+      <div class="data-cell"><label>SPD kts</label><b id="spd">0</b></div>
+      <div class="data-cell"><label>HDG</label><b id="hdg">000°</b></div>
+      <div class="data-cell"><label>THR</label><b id="thr">0%</b></div>
+      <div class="data-cell"><label>V/S fpm</label><b id="vs">+0</b></div>
+      <div class="data-cell"><label>GEAR</label><b id="gear">GEAR DOWN</b></div>
+    </div>
+    <div id="big-message"></div>
+    <div id="crosshair">+</div>
+  </div>
+
+  <div id="screen-title" class="screen">
+    <h1>KESTREL RIDGE RUN</h1>
+    <p class="sub">Bush-plane sortie over Kestrel Valley — rings, supply drop, landing.</p>
+    <div class="controls">
+      <div><b>W / S</b> pitch &nbsp; <b>A / D</b> roll</div>
+      <div><b>Shift / Ctrl</b> throttle &nbsp; <b>Space</b> airbrake</div>
+      <div><b>G</b> gear &nbsp; <b>C</b> camera &nbsp; <b>P</b> pause &nbsp; <b>R</b> restart &nbsp; <b>M</b> mute</div>
+      <div>Hold <b>left mouse</b> + move — virtual stick</div>
+    </div>
+    <button id="btn-start" type="button">START SORTIE</button>
+    <p class="hint">Fly 5 rings, drop supplies on the orange pad at Pinehollow, land on the runway. Watch fuel and damage.</p>
+  </div>
+
+  <div id="screen-pause" class="screen hidden">
+    <h1>PAUSED</h1>
+    <p class="sub">Press P to resume, or restart the sortie.</p>
+    <button id="btn-resume" type="button">RESUME</button>
+    <button id="btn-restart2" type="button">RESTART SORTIE</button>
+  </div>
+
+  <div id="screen-over" class="screen hidden">
+    <h1 id="over-title">SORTIE COMPLETE</h1>
+    <div id="over-lines"></div>
+    <button id="btn-again" type="button">FLY AGAIN</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
